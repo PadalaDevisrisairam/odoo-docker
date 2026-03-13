@@ -1,0 +1,32 @@
+PS E:\odoo-docker> docker-compose exec odoo odoo -i base -d odoo_local --stop-after-init
+2026-03-11 18:26:06,573 12 INFO ? odoo: Odoo version 17.0-20260305 
+2026-03-11 18:26:06,573 12 INFO ? odoo: Using configuration file at /etc/odoo/odoo.conf 
+2026-03-11 18:26:06,573 12 INFO ? odoo: addons paths: ['/usr/lib/python3/dist-packages/odoo/addons', '/var/lib/odoo/addons/17.0', '/mnt/extra-addons'] 
+2026-03-11 18:26:06,573 12 INFO ? odoo: database: default@default:default 
+2026-03-11 18:26:06,574 12 INFO ? odoo.sql_db: Connection to the database failed 
+Traceback (most recent call last):
+  File "/usr/bin/odoo", line 8, in <module>
+    odoo.cli.main()
+  File "/usr/lib/python3/dist-packages/odoo/cli/command.py", line 76, in main
+    o.run(args)
+  File "/usr/lib/python3/dist-packages/odoo/cli/server.py", line 186, in run
+    main(args)
+  File "/usr/lib/python3/dist-packages/odoo/cli/server.py", line 149, in main
+    odoo.service.db._create_empty_database(db_name)
+  File "/usr/lib/python3/dist-packages/odoo/service/db.py", line 126, in _create_empty_database
+    with closing(db.cursor()) as cr:
+  File "/usr/lib/python3/dist-packages/odoo/sql_db.py", line 773, in cursor
+    return Cursor(self.__pool, self.__dbname, self.__dsn)
+  File "/usr/lib/python3/dist-packages/odoo/sql_db.py", line 267, in __init__
+    self._cnx = pool.borrow(dsn)
+  File "<decorator-gen-13>", line 2, in borrow
+  File "/usr/lib/python3/dist-packages/odoo/tools/func.py", line 87, in locked
+    return func(inst, *args, **kwargs)
+  File "/usr/lib/python3/dist-packages/odoo/sql_db.py", line 701, in borrow
+    result = psycopg2.connect(
+  File "/usr/lib/python3/dist-packages/psycopg2/__init__.py", line 122, in connect      
+    conn = _connect(dsn, connection_factory=connection_factory, **kwasync)
+psycopg2.OperationalError: connection to server on socket "/var/run/postgresql/.s.PGSQL.5432" failed: No such file or directory
+        Is the server running locally and accepting connections on that socket?
+
+PS E:\odoo-docker> 

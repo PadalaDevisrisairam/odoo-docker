@@ -1,0 +1,58 @@
+
+# deepseek
+services:
+  odoo:
+    image: odoo:17
+    container_name: odoo-web
+    ports:
+      - "8069:8069"
+    environment:
+      - HOST=host.docker.internal    # Some Odoo versions use HOST
+      - DB_HOST=host.docker.internal  # Standard variable
+      - DB_PORT=5432
+      - DB_USER=odoo
+      - DB_PASSWORD=odoo
+      - PGSSLMODE=disable             # Disable SSL for local
+    volumes:
+      - odoo-web-data:/var/lib/odoo
+      - ./addons:/mnt/extra-addons
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: always
+
+volumes:
+  odoo-web-data:
+
+
+# this is for both docker db and docker odoo
+# services:
+#   db:
+#     image: postgres:15
+#     container_name: odoo-db
+#     environment:
+#       - POSTGRES_DB=postgres
+#       - POSTGRES_USER=odoo
+#       - POSTGRES_PASSWORD=odoo
+#     volumes:
+#       - odoo-db-data:/var/lib/postgresql/data
+#     restart: always
+
+#   odoo:
+#     image: odoo:17
+#     container_name: odoo-web
+#     depends_on:
+#       - db
+#     ports:
+#       - "8069:8069"
+#     environment:
+#       - DB_HOST=db
+#       - DB_USER=odoo
+#       - DB_PASSWORD=odoo
+#     volumes:
+#       - odoo-web-data:/var/lib/odoo
+#       - ./addons:/mnt/extra-addons
+#     restart: always
+
+# volumes:
+#   odoo-web-data:
+#   odoo-db-data:
