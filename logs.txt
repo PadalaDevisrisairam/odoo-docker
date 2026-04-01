@@ -1,32 +1,314 @@
-PS E:\odoo-docker> docker-compose exec odoo odoo -i base -d odoo_local --stop-after-init
-2026-03-11 18:26:06,573 12 INFO ? odoo: Odoo version 17.0-20260305 
-2026-03-11 18:26:06,573 12 INFO ? odoo: Using configuration file at /etc/odoo/odoo.conf 
-2026-03-11 18:26:06,573 12 INFO ? odoo: addons paths: ['/usr/lib/python3/dist-packages/odoo/addons', '/var/lib/odoo/addons/17.0', '/mnt/extra-addons'] 
-2026-03-11 18:26:06,573 12 INFO ? odoo: database: default@default:default 
-2026-03-11 18:26:06,574 12 INFO ? odoo.sql_db: Connection to the database failed 
-Traceback (most recent call last):
-  File "/usr/bin/odoo", line 8, in <module>
-    odoo.cli.main()
-  File "/usr/lib/python3/dist-packages/odoo/cli/command.py", line 76, in main
-    o.run(args)
-  File "/usr/lib/python3/dist-packages/odoo/cli/server.py", line 186, in run
-    main(args)
-  File "/usr/lib/python3/dist-packages/odoo/cli/server.py", line 149, in main
-    odoo.service.db._create_empty_database(db_name)
-  File "/usr/lib/python3/dist-packages/odoo/service/db.py", line 126, in _create_empty_database
-    with closing(db.cursor()) as cr:
-  File "/usr/lib/python3/dist-packages/odoo/sql_db.py", line 773, in cursor
-    return Cursor(self.__pool, self.__dbname, self.__dsn)
-  File "/usr/lib/python3/dist-packages/odoo/sql_db.py", line 267, in __init__
-    self._cnx = pool.borrow(dsn)
-  File "<decorator-gen-13>", line 2, in borrow
-  File "/usr/lib/python3/dist-packages/odoo/tools/func.py", line 87, in locked
-    return func(inst, *args, **kwargs)
-  File "/usr/lib/python3/dist-packages/odoo/sql_db.py", line 701, in borrow
-    result = psycopg2.connect(
-  File "/usr/lib/python3/dist-packages/psycopg2/__init__.py", line 122, in connect      
-    conn = _connect(dsn, connection_factory=connection_factory, **kwasync)
-psycopg2.OperationalError: connection to server on socket "/var/run/postgresql/.s.PGSQL.5432" failed: No such file or directory
-        Is the server running locally and accepting connections on that socket?
+PS E:\odoo-docker> docker-compose logs -f odoo                        
+odoo-web  | 2026-03-14 07:31:52,495 1 INFO ? odoo: Odoo version 17.0-20260305 
+odoo-web  | 2026-03-14 07:31:52,496 1 INFO ? odoo: Using configuration file at /etc/odoo/odoo.conf 
+odoo-web  | 2026-03-14 07:31:52,496 1 INFO ? odoo: addons paths: ['/usr/lib/python3/dist-packages/odoo/addons', '/var/lib/odoo/.local/share/Odoo/addons/17.0'] 
+odoo-web  | 2026-03-14 07:31:52,496 1 INFO ? odoo: database: neondb_owner@ep-green-bird-ad0atayo-pooler.c-2.us-east-1.aws.neon.tech:5432 
+odoo-web  | 2026-03-14 07:31:56,171 1 ERROR ? odoo.sql_db: bad query: CREATE DATABASE "neon_db" ENCODING 'unicode' LC_COLLATE 'C' TEMPLATE "template0"
+odoo-web  | ERROR: database "neon_db" already exists
+odoo-web  |
+odoo-web  | Traceback (most recent call last):
+odoo-web  |   File "/usr/bin/odoo", line 8, in <module>
+odoo-web  |     odoo.cli.main()    
+odoo-web  |   File "/usr/lib/python3/dist-packages/odoo/cli/command.py", line 76, in main
+odoo-web  |     o.run(args)        
+odoo-web  |   File "/usr/lib/python3/dist-packages/odoo/cli/server.py", line 186, in run
+odoo-web  |     main(args)
+odoo-web  |   File "/usr/lib/python3/dist-packages/odoo/cli/server.py", line 159, in main
+odoo-web  |     raise err
+odoo-web  |   File "/usr/lib/python3/dist-packages/odoo/cli/server.py", line 149, in main
+odoo-web  |     odoo.service.db._create_empty_database(db_name)       
+odoo-web  |   File "/usr/lib/python3/dist-packages/odoo/service/db.py", line 140, in _create_empty_database
+odoo-web  |     cr.execute(        
+odoo-web  |   File "/usr/lib/python3/dist-packages/odoo/sql_db.py", line 342, in execute
+odoo-web  |     res = self._obj.execute(query, params)
+odoo-web  | psycopg2.errors.DuplicateDatabase: database "neon_db" already exists
+odoo-web  |
+odoo-web  | 2026-03-14 07:31:59,434 1 INFO ? odoo: Odoo version 17.0-20260305
+odoo-web  | 2026-03-14 07:31:59,435 1 INFO ? odoo: Using configuration file at /etc/odoo/odoo.conf       
+odoo-web  | 2026-03-14 07:31:59,435 1 INFO ? odoo: addons paths: ['/usr/lib/python3/dist-packages/odoo/addons', '/var/lib/odoo/.local/share/Odoo/addons/17.0']
+odoo-web  | 2026-03-14 07:31:59,435 1 INFO ? odoo: database: neondb_owner@ep-green-bird-ad0atayo-pooler.c-2.us-east-1.aws.neon.tech:5432    
+odoo-web  | 2026-03-14 07:32:02,983 1 INFO ? odoo.addons.base.models.ir_actions_report: Will use the Wkhtmltopdf binary at /usr/local/bin/wkhtmltopdf
+odoo-web  | 2026-03-14 07:32:03,395 1 INFO ? odoo.service.server: HTTP service (werkzeug) running on 17af535df60c:8069
+odoo-web  | 2026-03-14 07:32:12,763 1 ERROR neon_db odoo.modules.loading: Database neon_db not initialized, you can force it with `-i base` 
+odoo-web  | 2026-03-14 07:32:13,078 1 INFO neon_db odoo.modules.registry: Registry loaded in 9.683s      
+odoo-web  | 2026-03-14 07:33:17,534 1 ERROR neon_db odoo.sql_db: bad query:
+odoo-web  |             SELECT latest_version
+odoo-web  |             FROM ir_module_module
+odoo-web  |              WHERE name='base'
+odoo-web  |
+odoo-web  | ERROR: relation "ir_module_module" does not exist
+odoo-web  | LINE 3:             FROM ir_module_module
+odoo-web  |                        
+  ^
+odoo-web  |
+odoo-web  | 2026-03-14 07:33:17,843 1 WARNING neon_db odoo.addons.base.models.ir_cron: Tried to poll an undefined table on database neon_db.
 
-PS E:\odoo-docker> 
+odoo-web  | 2026-03-14 07:33:20,473 1 ERROR neon_db odoo.sql_db: bad query:
+odoo-web  |             SELECT latest_version
+odoo-web  |             FROM ir_module_module
+odoo-web  |              WHERE name='base'
+odoo-web  |
+odoo-web  | ERROR: relation "ir_module_module" does not exist
+odoo-web  | LINE 3:             FROM ir_module_module
+odoo-web  |                        
+  ^
+odoo-web  |
+odoo-web  | 2026-03-14 07:33:20,780 1 WARNING neon_db odoo.addons.base.models.ir_cron: Tried to poll an undefined table on database neon_db.
+
+odoo-web  | 2026-03-14 07:34:18,901 1 ERROR neon_db odoo.sql_db: bad query:
+odoo-web  |             SELECT latest_version
+odoo-web  |             FROM ir_module_module
+odoo-web  |              WHERE name='base'
+odoo-web  |
+odoo-web  | ERROR: relation "ir_module_module" does not exist
+odoo-web  | LINE 3:             FROM ir_module_module
+odoo-web  |                        
+  ^
+odoo-web  |
+odoo-web  | 2026-03-14 07:34:19,211 1 WARNING neon_db odoo.addons.base.models.ir_cron: Tried to poll an undefined table on database neon_db.
+
+odoo-web  | 2026-03-14 07:34:22,767 1 ERROR neon_db odoo.sql_db: bad query:
+odoo-web  |             SELECT latest_version
+odoo-web  |             FROM ir_module_module
+odoo-web  |              WHERE name='base'
+odoo-web  |
+odoo-web  | ERROR: relation "ir_module_module" does not exist
+odoo-web  | LINE 3:             FROM ir_module_module
+odoo-web  |                        
+  ^
+odoo-web  |
+odoo-web  | 2026-03-14 07:34:23,074 1 WARNING neon_db odoo.addons.base.models.ir_cron: Tried to poll an undefined table on database neon_db.
+
+odoo-web  | 2026-03-14 07:35:20,129 1 ERROR neon_db odoo.sql_db: bad query:
+odoo-web  |             SELECT latest_version
+odoo-web  |             FROM ir_module_module
+odoo-web  |              WHERE name='base'
+odoo-web  |
+odoo-web  | ERROR: relation "ir_module_module" does not exist
+odoo-web  | LINE 3:             FROM ir_module_module
+odoo-web  |                        
+  ^
+odoo-web  |
+odoo-web  | 2026-03-14 07:35:20,436 1 WARNING neon_db odoo.addons.base.models.ir_cron: Tried to poll an undefined table on database neon_db.
+
+odoo-web  | 2026-03-14 07:35:25,073 1 ERROR neon_db odoo.sql_db: bad query:
+odoo-web  |             SELECT latest_version
+odoo-web  |             FROM ir_module_module
+odoo-web  |              WHERE name='base'
+odoo-web  |
+odoo-web  | ERROR: relation "ir_module_module" does not exist
+odoo-web  | LINE 3:             FROM ir_module_module
+odoo-web  |                        
+  ^
+odoo-web  |
+odoo-web  | 2026-03-14 07:35:25,380 1 WARNING neon_db odoo.addons.base.models.ir_cron: Tried to poll an undefined table on database neon_db.
+
+odoo-web  | 2026-03-14 07:36:21,490 1 ERROR neon_db odoo.sql_db: bad query:
+odoo-web  |             SELECT latest_version
+odoo-web  |             FROM ir_module_module
+odoo-web  |              WHERE name='base'
+odoo-web  |
+odoo-web  | ERROR: relation "ir_module_module" does not exist
+odoo-web  | LINE 3:             FROM ir_module_module
+odoo-web  |                        
+  ^
+odoo-web  |
+odoo-web  | 2026-03-14 07:36:21,805 1 WARNING neon_db odoo.addons.base.models.ir_cron: Tried to poll an undefined table on database neon_db.
+
+odoo-web  | 2026-03-14 07:36:27,381 1 ERROR neon_db odoo.sql_db: bad query:
+odoo-web  |             SELECT latest_version
+odoo-web  |             FROM ir_module_module
+odoo-web  |              WHERE name='base'
+odoo-web  |
+odoo-web  | ERROR: relation "ir_module_module" does not exist
+odoo-web  | LINE 3:             FROM ir_module_module
+odoo-web  |                        
+  ^
+odoo-web  |
+odoo-web  | 2026-03-14 07:36:27,688 1 WARNING neon_db odoo.addons.base.models.ir_cron: Tried to poll an undefined table on database neon_db.
+
+odoo-web  | 2026-03-14 07:37:22,734 1 ERROR neon_db odoo.sql_db: bad query:
+odoo-web  |             SELECT latest_version
+odoo-web  |             FROM ir_module_module
+odoo-web  |              WHERE name='base'
+odoo-web  |
+odoo-web  | ERROR: relation "ir_module_module" does not exist
+odoo-web  | LINE 3:             FROM ir_module_module
+odoo-web  |                        
+  ^
+odoo-web  |
+odoo-web  | 2026-03-14 07:37:23,045 1 WARNING neon_db odoo.addons.base.models.ir_cron: Tried to poll an undefined table on database neon_db.
+
+odoo-web  | 2026-03-14 07:37:29,680 1 ERROR neon_db odoo.sql_db: bad query:
+odoo-web  |             SELECT latest_version
+odoo-web  |             FROM ir_module_module
+odoo-web  |              WHERE name='base'
+odoo-web  |
+odoo-web  | ERROR: relation "ir_module_module" does not exist
+odoo-web  | LINE 3:             FROM ir_module_module
+odoo-web  |                        
+  ^
+odoo-web  |
+odoo-web  | 2026-03-14 07:37:29,986 1 WARNING neon_db odoo.addons.base.models.ir_cron: Tried to poll an undefined table on database neon_db.
+
+odoo-web  | 2026-03-14 07:38:24,112 1 ERROR neon_db odoo.sql_db: bad query:
+odoo-web  |             SELECT latest_version
+odoo-web  |             FROM ir_module_module
+odoo-web  |              WHERE name='base'
+odoo-web  |
+odoo-web  | ERROR: relation "ir_module_module" does not exist
+odoo-web  | LINE 3:             FROM ir_module_module
+odoo-web  |                        
+  ^
+odoo-web  |
+odoo-web  | 2026-03-14 07:38:24,421 1 WARNING neon_db odoo.addons.base.models.ir_cron: Tried to poll an undefined table on database neon_db.
+
+odoo-web  | 2026-03-14 07:38:31,974 1 ERROR neon_db odoo.sql_db: bad query:
+odoo-web  |             SELECT latest_version
+odoo-web  |             FROM ir_module_module
+odoo-web  |              WHERE name='base'
+odoo-web  |
+odoo-web  | ERROR: relation "ir_module_module" does not exist
+odoo-web  | LINE 3:             FROM ir_module_module
+odoo-web  |                        
+  ^
+odoo-web  |
+odoo-web  | 2026-03-14 07:38:32,280 1 WARNING neon_db odoo.addons.base.models.ir_cron: Tried to poll an undefined table on database neon_db.
+
+odoo-web  | 2026-03-14 07:39:25,428 1 ERROR neon_db odoo.sql_db: bad query:
+odoo-web  |             SELECT latest_version
+odoo-web  |             FROM ir_module_module
+odoo-web  |              WHERE name='base'
+odoo-web  |
+odoo-web  | ERROR: relation "ir_module_module" does not exist
+odoo-web  | LINE 3:             FROM ir_module_module
+odoo-web  |                        
+  ^
+odoo-web  |  
+odoo-web  | 2026-03-14 07:39:25,748 1 WARNING neon_db odoo.addons.base.models.ir_cron: Tried to poll an undefined table on database neon_db.
+
+odoo-web  | 2026-03-14 07:39:34,254 1 ERROR neon_db odoo.sql_db: bad query:
+odoo-web  |             SELECT latest_version
+odoo-web  |             FROM ir_module_module
+odoo-web  |              WHERE name='base'
+odoo-web  |
+odoo-web  | ERROR: relation "ir_module_module" does not exist
+odoo-web  | LINE 3:             FROM ir_module_module
+odoo-web  |                        
+  ^
+odoo-web  |
+odoo-web  | 2026-03-14 07:39:34,600 1 WARNING neon_db odoo.addons.base.models.ir_cron: Tried to poll an undefined table on database neon_db.
+
+odoo-web  | 2026-03-14 07:40:26,749 1 ERROR neon_db odoo.sql_db: bad query:
+odoo-web  |             SELECT latest_version
+odoo-web  |             FROM ir_module_module
+odoo-web  |              WHERE name='base'
+odoo-web  |
+odoo-web  | ERROR: relation "ir_module_module" does not exist
+odoo-web  | LINE 3:             FROM ir_module_module
+odoo-web  |                        
+  ^
+odoo-web  |
+odoo-web  | 2026-03-14 07:40:27,063 1 WARNING neon_db odoo.addons.base.models.ir_cron: Tried to poll an undefined table on database neon_db.
+
+odoo-web  | 2026-03-14 07:40:36,621 1 ERROR neon_db odoo.sql_db: bad query:
+odoo-web  |             SELECT latest_version
+odoo-web  |             FROM ir_module_module
+odoo-web  |              WHERE name='base'
+odoo-web  |
+odoo-web  | ERROR: relation "ir_module_module" does not exist
+odoo-web  | LINE 3:             FROM ir_module_module
+odoo-web  |                        
+  ^
+odoo-web  |
+odoo-web  | 2026-03-14 07:40:36,964 1 WARNING neon_db odoo.addons.base.models.ir_cron: Tried to poll an undefined table on database neon_db.
+
+odoo-web  | 2026-03-14 07:41:28,096 1 ERROR neon_db odoo.sql_db: bad query:
+odoo-web  |             SELECT latest_version
+odoo-web  |             FROM ir_module_module
+odoo-web  |              WHERE name='base'
+odoo-web  |
+odoo-web  | ERROR: relation "ir_module_module" does not exist
+odoo-web  | LINE 3:             FROM ir_module_module
+odoo-web  |                        
+  ^
+odoo-web  |
+odoo-web  | 2026-03-14 07:41:28,477 1 WARNING neon_db odoo.addons.base.models.ir_cron: Tried to poll an undefined table on database neon_db.
+
+odoo-web  | 2026-03-14 07:41:39,040 1 ERROR neon_db odoo.sql_db: bad query:
+odoo-web  |             SELECT latest_version
+odoo-web  |             FROM ir_module_module
+odoo-web  |              WHERE name='base'
+odoo-web  |
+odoo-web  | ERROR: relation "ir_module_module" does not exist
+odoo-web  | LINE 3:             FROM ir_module_module
+odoo-web  |                        
+  ^
+odoo-web  |
+odoo-web  | 2026-03-14 07:41:39,360 1 WARNING neon_db odoo.addons.base.models.ir_cron: Tried to poll an undefined table on database neon_db.
+
+odoo-web  | 2026-03-14 07:42:29,491 1 ERROR neon_db odoo.sql_db: bad query:
+odoo-web  |             SELECT latest_version
+odoo-web  |             FROM ir_module_module
+odoo-web  |              WHERE name='base'
+odoo-web  |
+odoo-web  | ERROR: relation "ir_module_module" does not exist
+odoo-web  | LINE 3:             FROM ir_module_module
+odoo-web  |                        
+  ^
+odoo-web  |
+odoo-web  | 2026-03-14 07:42:29,807 1 WARNING neon_db odoo.addons.base.models.ir_cron: Tried to poll an undefined table on database neon_db.
+
+odoo-web  | 2026-03-14 07:42:41,508 1 ERROR neon_db odoo.sql_db: bad query:
+odoo-web  |             SELECT latest_version
+odoo-web  |             FROM ir_module_module
+odoo-web  |              WHERE name='base'
+odoo-web  |
+odoo-web  | ERROR: relation "ir_module_module" does not exist
+odoo-web  | LINE 3:             FROM ir_module_module
+odoo-web  |                        
+  ^
+odoo-web  |
+odoo-web  | 2026-03-14 07:42:41,906 1 WARNING neon_db odoo.addons.base.models.ir_cron: Tried to poll an undefined table on database neon_db.
+
+odoo-web  | 2026-03-14 07:43:30,793 1 ERROR neon_db odoo.sql_db: bad query:
+odoo-web  |             SELECT latest_version
+odoo-web  |             FROM ir_module_module
+odoo-web  |              WHERE name='base'
+odoo-web  |
+odoo-web  | ERROR: relation "ir_module_module" does not exist
+odoo-web  | LINE 3:             FROM ir_module_module
+odoo-web  |                        
+  ^
+odoo-web  |
+odoo-web  | 2026-03-14 07:43:31,148 1 WARNING neon_db odoo.addons.base.models.ir_cron: Tried to poll an undefined table on database neon_db.
+
+odoo-web  | 2026-03-14 07:43:43,877 1 ERROR neon_db odoo.sql_db: bad query:
+odoo-web  |             SELECT latest_version
+odoo-web  |             FROM ir_module_module
+odoo-web  |              WHERE name='base'
+odoo-web  |
+odoo-web  | ERROR: relation "ir_module_module" does not exist
+odoo-web  | LINE 3:             FROM ir_module_module
+odoo-web  |                        
+  ^
+odoo-web  |
+odoo-web  | 2026-03-14 07:43:44,192 1 WARNING neon_db odoo.addons.base.models.ir_cron: Tried to poll an undefined table on database neon_db.
+ule_module
+odoo-web  |              WHERE name='base'
+odoo-web  |
+odoo-web  | ERROR: relation "ir_module_module" does not exist    
+odoo-web  | LINE 3:             FROM ir_module_module
+odoo-web  |                          ^
+odoo-web  |
+odoo-web  | 2026-03-14 07:44:32,500 1 WARNING neon_db odoo.addons.base.models.ir_cron: Tried to poll an undefined table on database neon_db.
+odoo-web  | 2026-03-14 07:44:46,739 1 ERROR neon_db odoo.sql_db: bad query: 
+odoo-web  |             SELECT latest_version
+odoo-web  |             FROM ir_module_module
+odoo-web  |              WHERE name='base'
+odoo-web  |
+odoo-web  | ERROR: relation "ir_module_module" does not exist
+odoo-web  | LINE 3:             FROM ir_module_module
+odoo-web  |                          ^
+odoo-web  |
+odoo-web  | 2026-03-14 07:44:47,125 1 WARNING neon_db odoo.addons.base.models.ir_cron: Tried to poll an undefined table on database neon_db.
